@@ -1,0 +1,24 @@
+{
+  "source_archive_sha256": "e8a3228c7596e6e9c93ffcaba7b7397153647309a91764e87a902eff8b9197b8",
+  "test_rows_verified": 4148,
+  "test_groups_verified": 30,
+  "classification_metrics_recomputed": [
+    "basic_cnn",
+    "mobilenetv3_small",
+    "efficientnet_b0"
+  ],
+  "bootstrap_intervals_recomputed": true,
+  "robustness_metrics_recomputed": [
+    "clean",
+    "blur_sigma_1_2",
+    "darker_0_65",
+    "brighter_1_35",
+    "gaussian_noise_0_10",
+    "autoencoder_denoised"
+  ],
+  "demo_images_pixel_hash_verified": 4,
+  "export_binary_hashes_verified": true,
+  "parity_report_verified_from_colab": true,
+  "local_inference_rerun": false,
+  "note": "All archived reported metrics were independently recomputed from saved predictions. Export parity was measured in Colab; no local TensorFlow/ONNX inference rerun."
+}

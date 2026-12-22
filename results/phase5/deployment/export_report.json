@@ -1,0 +1,143 @@
+{
+  "model": "mobilenetv3_small",
+  "checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+  "validation_parity_samples": 64,
+  "sample_paths": [
+    "cell_images/Uninfected/C128P89ThinF_IMG_20151004_131231_cell_84.png",
+    "cell_images/Uninfected/C104P65ThinF_IMG_20150918_172053_cell_98.png",
+    "cell_images/Uninfected/C209ThinF_IMG_20151029_160803_cell_75.png",
+    "cell_images/Uninfected/C205ThinF_IMG_20151106_151800_cell_225.png",
+    "cell_images/Uninfected/C187P148NThinF_IMG_20151203_153713_cell_163.png",
+    "cell_images/Uninfected/C149P110ThinF_IMG_20151115_114729_cell_118.png",
+    "cell_images/Uninfected/C128P89ThinF_IMG_20151004_130549_cell_30.png",
+    "cell_images/Uninfected/C124P85ThinF_IMG_20151002_154502_cell_3.png",
+    "cell_images/Uninfected/C77P38ThinF_IMG_20150601_155125_cell_16.png",
+    "cell_images/Uninfected/C104P65ThinF_IMG_20150918_172537_cell_75.png",
+    "cell_images/Uninfected/C104P65ThinF_IMG_20150918_172537_cell_107.png",
+    "cell_images/Uninfected/C124P85ThinF_IMG_20151002_155026_cell_57.png",
+    "cell_images/Uninfected/C187P148NThinF_IMG_20151203_153036_cell_104.png",
+    "cell_images/Uninfected/C187P148NThinF_IMG_20151203_154503_cell_8.png",
+    "cell_images/Uninfected/C104P65ThinF_IMG_20150918_172214_cell_27.png",
+    "cell_images/Uninfected/C177P138NThinF_IMG_20151201_141604_cell_135.png",
+    "cell_images/Uninfected/C77P38ThinF_IMG_20150601_152941_cell_40.png",
+    "cell_images/Uninfected/C187P148NThinF_IMG_20151203_153036_cell_98.png",
+    "cell_images/Uninfected/C82P43ThinF_IMG_20150817_124418_cell_138.png",
+    "cell_images/Uninfected/C209ThinF_IMG_20151029_160857_cell_221.png",
+    "cell_images/Uninfected/C102P63ThinF_IMG_20150918_162051_cell_34.png",
+    "cell_images/Uninfected/C151P112ThinF_IMG_20151115_121843_cell_68.png",
+    "cell_images/Uninfected/C77P38ThinF_IMG_20150601_155125_cell_75.png",
+    "cell_images/Uninfected/C238NThinF_IMG_20151207_114345_cell_84.png",
+    "cell_images/Uninfected/C209ThinF_IMG_20151029_160857_cell_219.png",
+    "cell_images/Uninfected/C151P112ThinF_IMG_20151115_121725_cell_50.png",
+    "cell_images/Uninfected/C177P138NThinF_IMG_20151201_144820_cell_5.png",
+    "cell_images/Uninfected/C238NThinF_IMG_20151207_114038_cell_170.png",
+    "cell_images/Uninfected/C128P89ThinF_IMG_20151004_130549_cell_27.png",
+    "cell_images/Uninfected/C124P85ThinF_IMG_20151002_155026_cell_117.png",
+    "cell_images/Uninfected/C4thin_original_IMG_20150608_170016_cell_155.png",
+    "cell_images/Uninfected/C124P85ThinF_IMG_20151002_155101_cell_90.png",
+    "cell_images/Parasitized/C89P50ThinF_IMG_20150820_162504_cell_190.png",
+    "cell_images/Parasitized/C82P43ThinF_IMG_20150817_125114_cell_19.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134830_cell_21.png",
+    "cell_images/Parasitized/C128P89ThinF_IMG_20151004_130408_cell_146.png",
+    "cell_images/Parasitized/C99P60ThinF_IMG_20150918_141520_cell_89.png",
+    "cell_images/Parasitized/C49P10thinF_IMG_20150724_103233_cell_199.png",
+    "cell_images/Parasitized/C99P60ThinF_IMG_20150918_140900_cell_114.png",
+    "cell_images/Parasitized/C149P110ThinF_IMG_20151115_114555_cell_305.png",
+    "cell_images/Parasitized/C77P38ThinF_IMG_20150602_112011_cell_123.png",
+    "cell_images/Parasitized/C89P50ThinF_IMG_20150820_162813_cell_207.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134112_cell_156.png",
+    "cell_images/Parasitized/C128P89ThinF_IMG_20151004_131231_cell_160.png",
+    "cell_images/Parasitized/C128P89ThinF_IMG_20151004_130408_cell_156.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134625_cell_15.png",
+    "cell_images/Parasitized/C74P35_ThinF_IMG_20150815_120957_cell_127.png",
+    "cell_images/Parasitized/C149P110ThinF_IMG_20151115_114555_cell_309.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134625_cell_33.png",
+    "cell_images/Parasitized/C157P118ThinF_IMG_20151115_164755_cell_188.png",
+    "cell_images/Parasitized/C99P60ThinF_IMG_20150918_140900_cell_120.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134830_cell_71.png",
+    "cell_images/Parasitized/C99P60ThinF_IMG_20150918_141520_cell_124.png",
+    "cell_images/Parasitized/C89P50ThinF_IMG_20150820_163347_cell_203.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_133350_cell_189.png",
+    "cell_images/Parasitized/C95P56ThinF_IMG_20150821_171603_cell_77.png",
+    "cell_images/Parasitized/C89P50ThinF_IMG_20150820_162153_cell_197.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134504_cell_106.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134830_cell_30.png",
+    "cell_images/Parasitized/C128P89ThinF_IMG_20151004_131632_cell_170.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_133447_cell_144.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_134712_cell_19.png",
+    "cell_images/Parasitized/C68P29N_ThinF_IMG_20150819_133350_cell_192.png",
+    "cell_images/Parasitized/C99P60ThinF_IMG_20150918_141620_cell_10.png"
+  ],
+  "input_shape": [
+    1,
+    128,
+    128,
+    3
+  ],
+  "input_range": [
+    0,
+    1
+  ],
+  "threshold": 0.5,
+  "formats": {
+    "tflite": {
+      "status": "verified",
+      "file": "malaria_mobile.tflite",
+      "bytes": 4060180,
+      "sha256": "9ea0532a90f888e744dd5f04d7c83ea541a3aff45e23de10020cd22399bf84ba",
+      "max_probability_error": 5.185604095458984e-06,
+      "max_feature_error": 0.000499725341796875,
+      "classification_agreement": 1.0,
+      "median_runtime_ms": 1.2257630000931385,
+      "input_name": "serving_default_normalized_rgb:0",
+      "outputs": [
+        {
+          "name": "StatefulPartitionedCall_1:1",
+          "shape": [
+            1,
+            4,
+            4,
+            576
+          ]
+        },
+        {
+          "name": "StatefulPartitionedCall_1:0",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "onnx": {
+      "status": "verified",
+      "file": "malaria_mobile.onnx",
+      "bytes": 4074879,
+      "sha256": "b7e0521e9239d4f780c9a8c7ccf34a0b54ba24f172db035f96ed9b66b0a4adb1",
+      "max_probability_error": 3.4868717193603516e-06,
+      "max_feature_error": 0.00028228759765625,
+      "classification_agreement": 1.0,
+      "median_runtime_ms": 1.8416719999549969,
+      "input_name": "normalized_rgb",
+      "outputs": [
+        {
+          "name": "Identity:0",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Identity_1:0",
+          "shape": [
+            1,
+            4,
+            4,
+            576
+          ]
+        }
+      ]
+    }
+  },
+  "recommended_format": "onnx"
+}

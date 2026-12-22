@@ -1,0 +1,134 @@
+{
+  "n_validation": 4155,
+  "groups": 30,
+  "bootstrap_repetitions": 4000,
+  "seed": 42,
+  "method": "Paired percentile bootstrap over conservative patient groups, cell-weighted effects (not independent cells).",
+  "scope": "Exploratory validation comparisons; no new test-set inference; no formal significance claim.",
+  "effects": [
+    {
+      "comparison": "Sparse AE vs noisy",
+      "metric": "accuracy",
+      "unit": "percentage points",
+      "delta": 9.001203369434416,
+      "ci_low": 5.82461522257316,
+      "ci_high": 11.274859930958304,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs noisy",
+      "metric": "recall",
+      "unit": "percentage points",
+      "delta": 14.095238095238095,
+      "ci_low": 10.764959289578352,
+      "ci_high": 18.47831666815463,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "accuracy",
+      "unit": "percentage points",
+      "delta": 0.09626955475330926,
+      "ci_low": -0.40988428158148504,
+      "ci_high": 0.436553005500262,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "recall",
+      "unit": "percentage points",
+      "delta": 0.7142857142857143,
+      "ci_low": -0.18076270441840286,
+      "ci_high": 1.9401567578228844,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Spatial attention vs matched control",
+      "metric": "accuracy",
+      "unit": "percentage points",
+      "delta": 0.0,
+      "ci_low": -0.07860800858058146,
+      "ci_high": 0.07347673639624844,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Spatial attention vs matched control",
+      "metric": "recall",
+      "unit": "percentage points",
+      "delta": 0.047619047619047616,
+      "ci_low": 0.0,
+      "ci_high": 0.2409696673815378,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Spatial attention vs original",
+      "metric": "accuracy",
+      "unit": "percentage points",
+      "delta": -0.12033694344163659,
+      "ci_low": -0.44843313981800237,
+      "ci_high": 0.35575109058461163,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Spatial attention vs original",
+      "metric": "recall",
+      "unit": "percentage points",
+      "delta": -0.7142857142857143,
+      "ci_low": -0.9876734967104919,
+      "ci_high": 0.0,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "mse",
+      "unit": "MSE",
+      "delta": -0.00018016728033898926,
+      "ci_low": -0.00020752895486548338,
+      "ci_high": -0.0001473156817085688,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "psnr_db",
+      "unit": "dB",
+      "delta": 1.1577221247263334,
+      "ci_low": 0.9707986294347178,
+      "ci_high": 1.3535903114518575,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "ssim",
+      "unit": "SSIM",
+      "delta": 0.014070741192098129,
+      "ci_low": 0.012635333998105427,
+      "ci_high": 0.016122301629876167,
+      "groups": 30,
+      "resamples_used": 4000
+    },
+    {
+      "comparison": "Sparse AE vs ordinary AE",
+      "metric": "near-zero fraction",
+      "unit": "percentage points",
+      "delta": 55.3121621399293,
+      "ci_low": 54.977401894243314,
+      "ci_high": 55.741002494119904,
+      "groups": 30,
+      "resamples_used": 4000
+    }
+  ],
+  "latent_elements": 8192,
+  "input_elements": 49152,
+  "element_reduction_percent": 83.33333333333334,
+  "latent_to_input_ratio": 0.16666666666666666
+}

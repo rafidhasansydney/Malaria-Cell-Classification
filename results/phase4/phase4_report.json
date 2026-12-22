@@ -1,0 +1,124 @@
+{
+  "phase": 4,
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "mobile_checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+  "train_images": 19255,
+  "validation_images": 4155,
+  "test_images_reserved": 4148,
+  "test_evaluated": false,
+  "seed": 42,
+  "validation_noise_seed": 142,
+  "synthetic_noise": "clipped Gaussian",
+  "tensorflow_version": "2.22.0",
+  "opencv_version": "4.14.0",
+  "autoencoder": {
+    "epochs_requested": 6,
+    "epochs_completed": 6,
+    "best_epoch": 5,
+    "best_validation_mse": 0.0008499092073179781,
+    "batch_size": 32,
+    "noise_std": 0.1,
+    "training_seconds": 417.1761577509999,
+    "parameters": 37891,
+    "input_shape": [
+      128,
+      128,
+      3
+    ],
+    "latent_shape": [
+      16,
+      16,
+      32
+    ],
+    "latent_elements": 8192,
+    "input_elements": 49152,
+    "element_count_ratio": 6.0,
+    "checkpoint_bytes": 516015,
+    "checkpoint_sha256": "cf1d76d4093bbc2c9dc02fc5034f7972c0d352053bec12ac5678b4b240f673f4"
+  },
+  "validation": {
+    "validation_images": 4155,
+    "classification": {
+      "clean": {
+        "threshold": 0.5,
+        "tn": 1983,
+        "fp": 72,
+        "fn": 104,
+        "tp": 1996,
+        "accuracy": 0.9576413959085439,
+        "precision": 0.965183752417795,
+        "recall": 0.9504761904761905,
+        "specificity": 0.964963503649635,
+        "f1": 0.9577735124760077,
+        "auc": 0.9919276833534241
+      },
+      "segmented": {
+        "threshold": 0.5,
+        "tn": 1983,
+        "fp": 72,
+        "fn": 106,
+        "tp": 1994,
+        "accuracy": 0.9571600481347774,
+        "precision": 0.9651500484027106,
+        "recall": 0.9495238095238095,
+        "specificity": 0.964963503649635,
+        "f1": 0.957273163706193,
+        "auc": 0.9919169545173645
+      },
+      "noisy": {
+        "threshold": 0.5,
+        "tn": 1905,
+        "fp": 150,
+        "fn": 485,
+        "tp": 1615,
+        "accuracy": 0.8471720818291215,
+        "precision": 0.9150141643059491,
+        "recall": 0.7690476190476191,
+        "specificity": 0.927007299270073,
+        "f1": 0.8357050452781372,
+        "auc": 0.9262492060661316
+      },
+      "reconstructed": {
+        "threshold": 0.5,
+        "tn": 1994,
+        "fp": 61,
+        "fn": 204,
+        "tp": 1896,
+        "accuracy": 0.9362214199759326,
+        "precision": 0.968829841594277,
+        "recall": 0.9028571428571428,
+        "specificity": 0.970316301703163,
+        "f1": 0.9346807986196697,
+        "auc": 0.9815053343772888
+      }
+    },
+    "reconstruction": {
+      "noisy": {
+        "mse": 0.008151076126408849,
+        "mae": 0.06554169520179862,
+        "psnr_db": 20.894376058842443,
+        "ssim": 0.21324039675053277,
+        "foreground_mse": 0.009830527435880813
+      },
+      "reconstructed": {
+        "mse": 0.0008499092415561306,
+        "mae": 0.013828133093137136,
+        "psnr_db": 30.801665044203848,
+        "ssim": 0.9437529774779447,
+        "foreground_mse": 0.0012854449762082717
+      }
+    },
+    "segmentation": {
+      "method": "max-channel threshold, closing, largest contour, filled mask",
+      "expert_masks_available": false,
+      "mean_mask_coverage": 0.6519817549685996,
+      "median_mask_coverage": 0.66864013671875,
+      "fallback_count": 0
+    },
+    "clean_confusion_matches_phase3": true
+  },
+  "training_example_paths": [
+    "cell_images/Uninfected/C136P97ThinF_IMG_20151005_142437_cell_35.png",
+    "cell_images/Parasitized/C107P68ThinF_IMG_20150924_222233_cell_155.png"
+  ]
+}

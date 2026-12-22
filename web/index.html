@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1521">
+  <meta name="description" content="AI-assisted microscopic red blood cell classification and model evaluation.">
+  <title>MalariaLab | Cell Analysis</title>
+  <link rel="icon" type="image/png" href="assets/samples/demo_parasitized.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#analyze" aria-label="Malaria detection home">
+      <span class="brand-symbol" aria-hidden="true"><span></span><i></i></span>
+      <span><strong>Malaria<span class="brand-accent">Lab</span></strong><small>Microscopic cell analysis</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      
+      <button class="nav-button active" data-page="analyze" aria-current="page"><span class="nav-icon" aria-hidden="true">⊕</span> Cell analysis</button>
+      <button class="nav-button" data-page="experiments"><span class="nav-icon" aria-hidden="true">◈</span> Experiments</button>
+      <button class="nav-button" data-page="performance"><span class="nav-icon" aria-hidden="true">▥</span> Performance</button>
+      <button class="nav-button" data-page="methodology"><span class="nav-icon" aria-hidden="true">≡</span> Methodology</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="runtime-indicator"><span id="runtime-dot" class="status-dot"></span><div><strong id="runtime-status">Model on device</strong><small id="runtime-detail">Loads on first analysis</small></div></div>
+      
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><button id="menu-toggle" class="icon-button" aria-label="Open navigation" aria-expanded="false">☰</button><span class="breadcrumb"><b id="breadcrumb">Cell analysis</b></span><span class="local-label"><i></i> On-device processing</span></header>
+    <div id="page-analyze" class="page active" data-section="analyze">
+      <section class="hero">
+        <div class="hero-copy"><h1>Malaria Cell Analysis</h1><p>AI-assisted classification of microscopic red blood cells.</p></div>
+        <div class="hero-disclaimer"><span class="info-icon">i</span> For research use only. <b>Not for clinical diagnosis.</b></div>
+      </section>
+      <section class="analysis-grid" aria-label="Cell classification workspace">
+        <article class="panel input-panel">
+          <div class="panel-heading"><span class="panel-icon">▧</span><div><h2>Image Input</h2><p>Upload a cropped red blood cell.</p></div></div>
+          <div id="drop-zone" class="specimen-preview" tabindex="0" role="button" aria-label="Upload an image or drop a file"><img id="selected-image" alt="Selected microscopic cell"><span class="preview-caption" id="selected-caption">Selected image</span><div class="drop-overlay">Drop an image here</div></div>
+          <div class="specimen-info"><span id="file-name">Select an image</span><span id="file-dimensions"></span></div>
+          <div class="sample-label">Reference Cells <span>NIH dataset</span></div>
+          <div class="sample-list" id="sample-list"></div>
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="action-row"><button class="button secondary" id="upload-button"><span aria-hidden="true">↑</span> Upload</button><button class="button primary" id="analyze-button" disabled><span class="play-marker" aria-hidden="true">▶</span><span id="analyze-label">Run analysis</span></button></div>
+          <p id="input-message" class="input-message" role="status"></p>
+        </article>
+        <article class="panel explain-panel">
+          <div class="panel-heading"><span class="panel-icon">◈</span><div><h2>Grad-CAM Analysis</h2><p>Class activation map</p></div></div>
+          <div class="explain-views">
+            <figure><div class="image-tile"><canvas id="input-canvas" width="128" height="128" aria-label="Normalized input cell"></canvas><div id="input-placeholder" class="image-placeholder">Preprocessed image</div></div><figcaption>Model input</figcaption></figure>
+            <figure><div class="image-tile"><canvas id="gradcam-canvas" width="128" height="128" aria-label="Grad-CAM overlay"></canvas><div id="cam-placeholder" class="image-placeholder"><span>◈</span> Awaiting analysis</div></div><figcaption>Grad-CAM overlay</figcaption></figure>
+          </div>
+          <div class="heatmap-legend"><span>Low influence</span><div></div><span>High influence</span></div>
+          <div class="explain-note"><span class="info-icon">i</span><p id="explanation-text">Highlighted regions indicate model influence, not parasite boundaries.</p></div>
+          <div class="image-meta"><span>Input <b>128 × 128 RGB</b></span><span>Map <b>4 × 4</b></span></div>
+        </article>
+        <article class="panel prediction-panel">
+          <div class="panel-heading"><span class="panel-icon">◎</span><div><h2>Prediction</h2></div></div>
+          <div id="prediction-box" class="prediction-box neutral" aria-live="polite"><div class="classification"><span id="result-symbol" class="result-symbol">–</span><div><strong id="result-class">Awaiting analysis</strong><small id="result-subtitle">No prediction yet</small></div></div></div>
+          <div class="score-row"><span>Predicted class score</span><strong id="confidence-value">—</strong></div>
+          <div class="score-track" role="progressbar" aria-label="Predicted class score" aria-valuemin="0" aria-valuemax="100" id="score-progress"><div id="score-fill"></div></div>
+          <div class="score-axis"><span>0%</span><span>100%</span></div>
+          <div class="probability-list"><div><span>Parasitized</span><b id="positive-probability">—</b></div><div><span>Uninfected</span><b id="negative-probability">—</b></div></div>
+          <div class="model-info"><span>Model</span><b>MobileNetV3-Small</b><span>Threshold</span><b>0.50</b><span>Inference</span><b id="inference-time">—</b></div>
+          <div id="truth-info" class="truth-info">Reference label available</div>
+          <p class="prediction-footnote">Model scores are not clinical probabilities.</p>
+        </article>
+      </section>
+      <section class="dashboard-bottom">
+        <div id="key-metrics" class="key-metrics" aria-label="Held-out test performance"></div>
+        <article class="panel comparison-panel"><div class="panel-heading"><span class="panel-icon">▥</span><div><h2>Model Comparison</h2><p>Held-out test accuracy</p></div><button data-jump="performance" class="text-link">View results ↗</button></div><div class="comparison-bars" id="dashboard-comparison"></div></article>
+      </section>
+    </div>
+    <section class="page" data-section="experiments" id="page-experiments" hidden>
+      <div class="section-heading"><h1>Experiments</h1><p>Recorded segmentation, reconstruction and robustness results.</p></div>
+      <div class="experiment-top" id="experiment-summary"></div>
+      <div class="research-grid">
+        <article class="panel research-panel"><div class="research-heading"><h2>Image segmentation</h2><span class="tag">Validation</span></div><p>Heuristic foreground segmentation isolates the cell from its background.</p><button class="chart-button" data-chart="segmentation_examples.png" data-title="Foreground segmentation examples"><img src="assets/charts/segmentation_examples.png" alt="Original images and heuristic segmentation masks"></button><div class="callout" id="segmentation-callout"></div></article>
+        <article class="panel research-panel"><div class="research-heading"><h2>Denoising autoencoder</h2><span class="tag">Validation</span></div><p>Encoder: 128 × 128 × 3 → 16 × 16 × 32. Decoder reconstructs a clean image from noisy input.</p><button class="chart-button" data-chart="autoencoder_examples.png" data-title="Denoising autoencoder results"><img src="assets/charts/autoencoder_examples.png" alt="Original, noisy, encoded and reconstructed cells"></button><div class="callout" id="autoencoder-callout"></div><button class="chart-text-button" data-chart="autoencoder_training.png" data-title="Autoencoder training and validation loss">View autoencoder training curves ↗</button></article>
+        <article class="panel research-panel full-width">
+          <div class="research-heading"><h2>Sparse denoising autoencoder</h2><span class="tag">4,155 validation cells</span></div>
+          <p>Compare the ordinary and L1-regularized latent representations under identical synthetic noise. The classifier remains frozen.</p>
+          <div class="export-details-grid" id="sparse-metrics"></div>
+          <div class="supplement-grid">
+            <div><button class="chart-button" data-chart="sparse_reconstruction.png" data-title="Sparse denoising reconstruction comparison"><img src="assets/charts/sparse_reconstruction.png" alt="Clean, noisy, ordinary and sparse reconstructed cells" loading="lazy"></button></div>
+            <div><button class="chart-button" data-chart="latent_sparsity.png" data-title="Ordinary and sparse latent activations"><img src="assets/charts/latent_sparsity.png" alt="Latent activation sparsity comparison" loading="lazy"></button></div>
+          </div>
+          <div class="callout" id="sparse-callout"></div>
+        </article>
+        <article class="panel research-panel">
+          <div class="research-heading"><h2>Spatial attention</h2><span class="tag">Validation</span></div>
+          <p>Matched classifier heads share a frozen MobileNetV3 backbone. Only the added spatial gate differs.</p>
+          <div id="attention-bars" class="horizontal-bars"></div>
+          <button class="chart-button" data-chart="spatial_attention.png" data-title="Learned spatial gate on validation cells"><img src="assets/charts/spatial_attention.png" alt="Recorded 4 by 4 spatial attention overlays" loading="lazy"></button>
+          <div class="callout" id="attention-callout"></div>
+        </article>
+        <article class="panel research-panel">
+          <div class="research-heading"><h2>Paired uncertainty</h2><span class="tag">Exploratory validation</span></div>
+          <p id="paired-description"></p>
+          <button class="chart-button" data-chart="paired_validation_effects.png" data-title="Grouped bootstrap intervals"><img src="assets/charts/paired_validation_effects.png" alt="Paired differences and patient-group bootstrap intervals" loading="lazy"></button>
+          <div class="callout" id="paired-callout"></div>
+        </article>
+        <article class="panel research-panel full-width"><div class="research-heading"><h2>Robustness on the held-out test set</h2><span class="tag">4,148 test cells</span></div><p>Fixed synthetic transformations; the classifier and threshold stay unchanged.</p><div id="robustness-bars" class="horizontal-bars"></div><div class="callout" id="robustness-callout"></div></article>
+        <article class="panel research-panel full-width"><div class="research-heading"><h2>Classification Analysis</h2><span class="tag">Test set</span></div><p>Reference labels, predicted classes and activation maps for held-out cells.</p><div class="error-grid" id="error-examples"></div></article>
+      </div>
+    </section>
+    <section class="page" data-section="performance" id="page-performance" hidden>
+      <div class="section-heading"><h1>Model Performance</h1><p>Held-out evaluation: 4,148 cells across 30 patient groups.</p></div>
+      <div class="metrics-grid" id="performance-metrics"></div>
+      <article class="panel research-panel"><div class="research-heading"><h2>Classification Metrics</h2><span class="tag">Threshold 0.50</span></div><div class="table-wrap"><table id="performance-table"><thead><tr><th>Model</th><th>Validation accuracy</th><th>Test accuracy</th><th>Precision</th><th>Recall</th><th>Specificity</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody></tbody></table></div><div class="callout">MobileNetV3-Small was selected on validation data before test evaluation.</div></article>
+      <div class="research-grid chart-grid">
+        <article class="panel research-panel"><h2>Confusion matrix · MobileNetV3-Small</h2><p>Actual labels on rows, predicted labels on columns.</p><div id="confusion-matrix" class="confusion-matrix"></div><button class="chart-text-button" data-chart="test_confusion_matrices.png" data-title="All three held-out confusion matrices">Compare all three confusion matrices ↗</button></article>
+        <article class="panel research-panel"><h2>Receiver operating characteristic</h2><p>All three classifiers, held-out scores.</p><button class="chart-button" data-chart="test_roc_curves.png" data-title="Held-out ROC curves"><img src="assets/charts/test_roc_curves.png" alt="ROC curves of the three classifiers"></button></article>
+      </div>
+      <div class="research-heading standalone-heading"><h2>Training histories</h2><span class="tag">Training &amp; validation</span></div>
+      <div class="research-grid training-grid" id="training-charts"></div>
+      <article class="panel research-panel export-panel"><h2>Inference Model Verification</h2><div id="export-details"></div></article>
+    </section>
+    <section class="page" data-section="methodology" id="page-methodology" hidden>
+      <div class="section-heading"><h1>Methodology</h1><p>Dataset, preprocessing, architecture and evaluation protocol.</p></div>
+      <article class="panel research-panel"><h2>NIH malaria cell dataset</h2><p>Balanced binary microscope cell crops, separated by patient and conservative cell group before training.</p><div id="dataset-splits" class="split-bar"></div><div id="split-legend" class="split-legend"></div><button class="chart-button dataset-chart" data-chart="dataset_summary.png" data-title="Dataset audit"><img src="assets/charts/dataset_summary.png" alt="Dataset split and image dimension audit"></button></article>
+      <div class="research-grid">
+        <article class="panel research-panel"><h2>Image processing</h2><p>Resize and pad to 128 × 128, retain aspect ratio, normalize RGB to [0, 1]. Random flip, rotation and brightness augmentation are used only in training.</p><button class="chart-button" data-chart="preprocessing_examples.png" data-title="Image preprocessing"><img src="assets/charts/preprocessing_examples.png" alt="Original and processed cell examples"></button></article>
+        <article class="panel research-panel"><h2>Model architecture</h2><p>The deployed ImageNet-pretrained MobileNetV3-Small extracts features; a small dense head classifies cells.</p><div class="architecture-flow"><div><b>128 × 128 × 3</b><small>Normalized RGB</small></div><span>↓</span><div><b>MobileNetV3-Small</b><small>Pretrained feature extractor</small></div><span>↓</span><div><b>4 × 4 × 576</b><small>Feature map · Grad-CAM</small></div><span>↓</span><div><b>Global average pooling → Dense 128</b><small>ReLU · sigmoid output</small></div><span>↓</span><div class="architecture-output"><b>Parasitized probability</b><small>Fixed threshold 0.50</small></div></div></article>
+        <article class="panel research-panel"><h2>Training protocol</h2><ul class="detail-list"><li><b>Basic CNN</b><span>Trained from scratch, 25 epochs maximum.</span></li><li><b>Transfer learning</b><span>Freeze the ImageNet backbone, train head, fine-tune top 30% with lower learning rate.</span></li><li><b>EarlyStopping</b><span>Stop when validation loss stops improving.</span></li><li><b>ModelCheckpoint</b><span>Save best validation-loss checkpoint.</span></li><li><b>ReduceLROnPlateau</b><span>Reduce learning rate when validation loss stalls.</span></li></ul></article>
+        <article class="panel research-panel"><h2>Research limitations</h2><ul class="detail-list"><li><b>Held-out evaluation</b><span>Cell-level results from the NIH dataset, not clinical patient diagnosis.</span></li><li><b>Grad-CAM</b><span>Coarse explanations, not expert segmentation masks.</span></li><li><b>Independent dataset</b><span>Independent external dataset validation has not been performed.</span></li><li><b>Paper comparison</b><span>Published results use a different test protocol; direct comparisons require caution.</span></li></ul></article>
+      </div>
+      <article class="panel research-panel references-panel"><div><h2>References</h2><a href="https://data.lhncbc.nlm.nih.gov/public/Malaria/" target="_blank" rel="noopener noreferrer">NIH/NLM malaria dataset ↗</a><a href="https://doi.org/10.7717/peerj.4568" target="_blank" rel="noopener noreferrer">Rajaraman et al. (2018) ↗</a><a href="https://doi.org/10.3390/biology14121792" target="_blank" rel="noopener noreferrer">Laghari et al. (2025) ↗</a></div></article>
+    </section>
+    <footer><span>MalariaLab</span><span>Cell image source: <a href="https://data.lhncbc.nlm.nih.gov/public/Malaria/" target="_blank" rel="noopener noreferrer">U.S. National Library of Medicine</a></span><span>Not for clinical use</span></footer>
+  </main>
+  <dialog id="chart-dialog"><div class="dialog-header"><h2 id="chart-title"></h2><button id="chart-close" class="icon-button" aria-label="Close chart">×</button></div><img id="chart-full" alt="Research chart"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "test_images": 4148,
+  "synthetic_variants": {
+    "clean": {
+      "threshold": 0.5,
+      "tn": 1976,
+      "fp": 92,
+      "fn": 79,
+      "tp": 2001,
+      "accuracy": 0.9587753134040502,
+      "precision": 0.9560439560439561,
+      "recall": 0.9620192307692308,
+      "specificity": 0.9555125725338491,
+      "f1": 0.9590222861250899,
+      "auc": 0.9912796644844518,
+      "binary_crossentropy": 0.11819433685308728
+    },
+    "blur_sigma_1_2": {
+      "threshold": 0.5,
+      "tn": 1994,
+      "fp": 74,
+      "fn": 108,
+      "tp": 1972,
+      "accuracy": 0.9561234329797492,
+      "precision": 0.9638318670576735,
+      "recall": 0.948076923076923,
+      "specificity": 0.9642166344294004,
+      "f1": 0.9558894813378574,
+      "auc": 0.9918297128403512,
+      "binary_crossentropy": 0.11821343323009936
+    },
+    "darker_0_65": {
+      "threshold": 0.5,
+      "tn": 1996,
+      "fp": 72,
+      "fn": 94,
+      "tp": 1986,
+      "accuracy": 0.9599807135969142,
+      "precision": 0.9650145772594753,
+      "recall": 0.9548076923076924,
+      "specificity": 0.965183752417795,
+      "f1": 0.9598840019333011,
+      "auc": 0.9902286211129296,
+      "binary_crossentropy": 0.12028695124926515
+    },
+    "brighter_1_35": {
+      "threshold": 0.5,
+      "tn": 1934,
+      "fp": 134,
+      "fn": 66,
+      "tp": 2014,
+      "accuracy": 0.9517839922854388,
+      "precision": 0.9376163873370578,
+      "recall": 0.9682692307692308,
+      "specificity": 0.9352030947775629,
+      "f1": 0.9526963103122044,
+      "auc": 0.9904744690150276,
+      "binary_crossentropy": 0.13735139147803835
+    },
+    "gaussian_noise_0_10": {
+      "threshold": 0.5,
+      "tn": 1920,
+      "fp": 148,
+      "fn": 777,
+      "tp": 1303,
+      "accuracy": 0.7770009643201543,
+      "precision": 0.8980013783597519,
+      "recall": 0.6264423076923077,
+      "specificity": 0.9284332688588007,
+      "f1": 0.7380345511186632,
+      "auc": 0.8528412578113376,
+      "binary_crossentropy": 0.5901079418138233
+    },
+    "autoencoder_denoised": {
+      "threshold": 0.5,
+      "tn": 1999,
+      "fp": 69,
+      "fn": 322,
+      "tp": 1758,
+      "accuracy": 0.9057377049180327,
+      "precision": 0.9622331691297209,
+      "recall": 0.8451923076923077,
+      "specificity": 0.9666344294003868,
+      "f1": 0.8999232147427694,
+      "auc": 0.9680918483112633,
+      "binary_crossentropy": 0.24830526004694178
+    }
+  },
+  "note": "Fixed synthetic stress levels; no tuning. Not evidence of robustness to real-world clinical degradation."
+}

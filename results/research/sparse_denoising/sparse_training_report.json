@@ -1,0 +1,31 @@
+{
+  "epochs_requested": 6,
+  "epochs_completed": 6,
+  "best_epoch": 6,
+  "selection_metric": "val_reconstruction_mse",
+  "best_validation_mse": 0.0006697418866679072,
+  "training_seconds": 410.072140979,
+  "batch_size": 32,
+  "noise_std": 0.1,
+  "seed": 42,
+  "sparsity_weight": 0.002,
+  "parameters": 37891,
+  "input_shape": [
+    128,
+    128,
+    3
+  ],
+  "latent_shape": [
+    16,
+    16,
+    32
+  ],
+  "input_elements": 49152,
+  "latent_elements": 8192,
+  "element_count_ratio": 6.0,
+  "checkpoint_sha256": "6f3e260f696bdff027f35db59bba568bb8251391881f8c51150efae4833d2f6a",
+  "checkpoint_bytes": 518569,
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "tensorflow_version": "2.22.0",
+  "test_evaluated": false
+}

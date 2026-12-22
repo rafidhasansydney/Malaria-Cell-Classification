@@ -1,0 +1,62 @@
+{
+  "source": "https://data.lhncbc.nlm.nih.gov/public/Malaria/",
+  "source_sha256": {
+    "cell_images.zip": "0a949556b2414159b5100192609805376654c4266d8d187be9b1922fad43c668",
+    "patientid_cellmapping_parasitized.csv": "d0367e513397404e980baee2a641bce9ce329a22e62ea9007962dfca2f8418d3",
+    "patientid_cellmapping_uninfected.csv": "a8577b21e7154724f4bbd18326218e2c63a99b22ab372b79a7530d36df6dab78"
+  },
+  "original_counts": {
+    "Parasitized": 13779,
+    "Uninfected": 13779
+  },
+  "unique_images": 27558,
+  "excluded": {},
+  "label_mapping": {
+    "Uninfected": 0,
+    "Parasitized": 1
+  },
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "splits": {
+    "train": {
+      "images": 19255,
+      "fraction": 0.6987081791131432,
+      "groups": 140,
+      "mapped_patient_ids": 141,
+      "class_counts": {
+        "Uninfected": 9656,
+        "Parasitized": 9599
+      }
+    },
+    "validation": {
+      "images": 4155,
+      "fraction": 0.15077291530590028,
+      "groups": 30,
+      "mapped_patient_ids": 30,
+      "class_counts": {
+        "Uninfected": 2055,
+        "Parasitized": 2100
+      }
+    },
+    "test": {
+      "images": 4148,
+      "fraction": 0.15051890558095654,
+      "groups": 30,
+      "mapped_patient_ids": 30,
+      "class_counts": {
+        "Uninfected": 2068,
+        "Parasitized": 2080
+      }
+    }
+  },
+  "image_size": 128,
+  "pixel_range": [
+    0,
+    1
+  ],
+  "leakage_checks": "passed"
+}

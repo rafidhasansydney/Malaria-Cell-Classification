@@ -1,0 +1,844 @@
+{
+  "supplements": {
+    "sparse": {
+      "classification": {
+        "clean": {
+          "threshold": 0.5,
+          "tn": 1983,
+          "fp": 72,
+          "fn": 104,
+          "tp": 1996,
+          "accuracy": 0.9576413959085439,
+          "precision": 0.965183752417795,
+          "recall": 0.9504761904761905,
+          "specificity": 0.964963503649635,
+          "f1": 0.9577735124760077,
+          "auc": 0.9919276833534241
+        },
+        "noisy": {
+          "threshold": 0.5,
+          "tn": 1905,
+          "fp": 150,
+          "fn": 485,
+          "tp": 1615,
+          "accuracy": 0.8471720818291215,
+          "precision": 0.9150141643059491,
+          "recall": 0.7690476190476191,
+          "specificity": 0.927007299270073,
+          "f1": 0.8357050452781372,
+          "auc": 0.9262492060661316
+        },
+        "ordinary_denoised": {
+          "threshold": 0.5,
+          "tn": 1994,
+          "fp": 61,
+          "fn": 204,
+          "tp": 1896,
+          "accuracy": 0.9362214199759326,
+          "precision": 0.968829841594277,
+          "recall": 0.9028571428571428,
+          "specificity": 0.970316301703163,
+          "f1": 0.9346807986196697,
+          "auc": 0.9815054535865784
+        },
+        "sparse_denoised": {
+          "threshold": 0.5,
+          "tn": 1983,
+          "fp": 72,
+          "fn": 189,
+          "tp": 1911,
+          "accuracy": 0.9371841155234657,
+          "precision": 0.9636913767019667,
+          "recall": 0.91,
+          "specificity": 0.964963503649635,
+          "f1": 0.9360764144011756,
+          "auc": 0.983316957950592
+        }
+      },
+      "reconstruction": {
+        "noisy": {
+          "mse": 0.008151076126408849,
+          "mae": 0.06554169520179862,
+          "psnr_db": 20.894376058842443,
+          "ssim": 0.21324039675053277,
+          "foreground_mse": 0.009830527435880813
+        },
+        "ordinary_denoised": {
+          "mse": 0.0008499091409990692,
+          "mae": 0.013828131055434725,
+          "psnr_db": 30.801665549616807,
+          "ssim": 0.94375297621556,
+          "foreground_mse": 0.001285444826579683
+        },
+        "sparse_denoised": {
+          "mse": 0.0006697418606600799,
+          "mae": 0.01339346230025577,
+          "psnr_db": 31.95938767434314,
+          "ssim": 0.957823717407658,
+          "foreground_mse": 0.0010092307541366876
+        }
+      },
+      "latent_sparsity": {
+        "ordinary": {
+          "mean_absolute_activation": 1.2647206267581808,
+          "exact_zero_fraction": 0.08930758075737064,
+          "near_zero_fraction": 0.08948561832506016
+        },
+        "sparse": {
+          "mean_absolute_activation": 0.048283960875101326,
+          "exact_zero_fraction": 0.636531458004287,
+          "near_zero_fraction": 0.6426072397243532
+        }
+      },
+      "near_zero_threshold": 0.001,
+      "validation_images": 4155
+    },
+    "attention": {
+      "classification": {
+        "original": {
+          "threshold": 0.5,
+          "tn": 1983,
+          "fp": 72,
+          "fn": 104,
+          "tp": 1996,
+          "accuracy": 0.9576413959085439,
+          "precision": 0.965183752417795,
+          "recall": 0.9504761904761905,
+          "specificity": 0.964963503649635,
+          "f1": 0.9577735124760077,
+          "auc": 0.9919276833534241,
+          "binary_crossentropy": 0.11185098752691654
+        },
+        "control": {
+          "threshold": 0.5,
+          "tn": 1994,
+          "fp": 61,
+          "fn": 120,
+          "tp": 1980,
+          "accuracy": 0.9564380264741276,
+          "precision": 0.9701126898579128,
+          "recall": 0.9428571428571428,
+          "specificity": 0.970316301703163,
+          "f1": 0.9562907510263221,
+          "auc": 0.9916065335273743,
+          "binary_crossentropy": 0.11360411315609877
+        },
+        "attention": {
+          "threshold": 0.5,
+          "tn": 1993,
+          "fp": 62,
+          "fn": 119,
+          "tp": 1981,
+          "accuracy": 0.9564380264741276,
+          "precision": 0.969652471855115,
+          "recall": 0.9433333333333334,
+          "specificity": 0.9698296836982968,
+          "f1": 0.9563118513154719,
+          "auc": 0.9915788769721985,
+          "binary_crossentropy": 0.11384065282160948
+        }
+      },
+      "validation_images": 4155
+    },
+    "paired": {
+      "n_validation": 4155,
+      "groups": 30,
+      "bootstrap_repetitions": 4000,
+      "seed": 42,
+      "method": "Paired percentile bootstrap over conservative patient groups, cell-weighted effects (not independent cells).",
+      "scope": "Exploratory validation comparisons; no new test-set inference; no formal significance claim.",
+      "effects": [
+        {
+          "comparison": "Sparse AE vs noisy",
+          "metric": "accuracy",
+          "unit": "percentage points",
+          "delta": 9.001203369434416,
+          "ci_low": 5.82461522257316,
+          "ci_high": 11.274859930958304,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs noisy",
+          "metric": "recall",
+          "unit": "percentage points",
+          "delta": 14.095238095238095,
+          "ci_low": 10.764959289578352,
+          "ci_high": 18.47831666815463,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "accuracy",
+          "unit": "percentage points",
+          "delta": 0.09626955475330926,
+          "ci_low": -0.40988428158148504,
+          "ci_high": 0.436553005500262,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "recall",
+          "unit": "percentage points",
+          "delta": 0.7142857142857143,
+          "ci_low": -0.18076270441840286,
+          "ci_high": 1.9401567578228844,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Spatial attention vs matched control",
+          "metric": "accuracy",
+          "unit": "percentage points",
+          "delta": 0.0,
+          "ci_low": -0.07860800858058146,
+          "ci_high": 0.07347673639624844,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Spatial attention vs matched control",
+          "metric": "recall",
+          "unit": "percentage points",
+          "delta": 0.047619047619047616,
+          "ci_low": 0.0,
+          "ci_high": 0.2409696673815378,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Spatial attention vs original",
+          "metric": "accuracy",
+          "unit": "percentage points",
+          "delta": -0.12033694344163659,
+          "ci_low": -0.44843313981800237,
+          "ci_high": 0.35575109058461163,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Spatial attention vs original",
+          "metric": "recall",
+          "unit": "percentage points",
+          "delta": -0.7142857142857143,
+          "ci_low": -0.9876734967104919,
+          "ci_high": 0.0,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "mse",
+          "unit": "MSE",
+          "delta": -0.00018016728033898926,
+          "ci_low": -0.00020752895486548338,
+          "ci_high": -0.0001473156817085688,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "psnr_db",
+          "unit": "dB",
+          "delta": 1.1577221247263334,
+          "ci_low": 0.9707986294347178,
+          "ci_high": 1.3535903114518575,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "ssim",
+          "unit": "SSIM",
+          "delta": 0.014070741192098129,
+          "ci_low": 0.012635333998105427,
+          "ci_high": 0.016122301629876167,
+          "groups": 30,
+          "resamples_used": 4000
+        },
+        {
+          "comparison": "Sparse AE vs ordinary AE",
+          "metric": "near-zero fraction",
+          "unit": "percentage points",
+          "delta": 55.3121621399293,
+          "ci_low": 54.977401894243314,
+          "ci_high": 55.741002494119904,
+          "groups": 30,
+          "resamples_used": 4000
+        }
+      ],
+      "latent_elements": 8192,
+      "input_elements": 49152,
+      "element_reduction_percent": 83.33333333333334,
+      "latent_to_input_ratio": 0.16666666666666666
+    }
+  },
+  "test": {
+    "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+    "test_images": 4148,
+    "test_groups": 30,
+    "test_evaluated": true,
+    "threshold": 0.5,
+    "deployment_candidate_locked_on_validation": "mobilenetv3_small",
+    "validation_selection_reason": "Highest validation accuracy and recall among three trained models; clean input chosen in Phase 4",
+    "test_metrics_not_used_for_model_selection": true,
+    "reported_paper_accuracy": 0.89,
+    "paper_comparison_scope": "Published result, not a reproduced baseline. Paper methods specify 15% test while Table 4 reports support 2756; exact comparison split is not identical/available.",
+    "tensorflow_version": "2.22.0",
+    "models": {
+      "basic_cnn": {
+        "model": "Basic CNN",
+        "checkpoint_sha256": "82db61847e61afaa4bb3b401b591b4de532070d8efc870f2f7b7f0661f441988",
+        "checkpoint_bytes": 5454276,
+        "parameters": 444257,
+        "test_metrics": {
+          "threshold": 0.5,
+          "tn": 2017,
+          "fp": 51,
+          "fn": 64,
+          "tp": 2016,
+          "accuracy": 0.9722757955641272,
+          "precision": 0.9753265602322206,
+          "recall": 0.9692307692307692,
+          "specificity": 0.9753384912959381,
+          "f1": 0.9722691102001447,
+          "auc": 0.9945674006844221,
+          "binary_crossentropy": 0.08431177539108757
+        },
+        "group_bootstrap_95_ci": {
+          "accuracy": [
+            0.9647429434161536,
+            0.979452992947485
+          ],
+          "recall": [
+            0.951128157314799,
+            0.981504924328697
+          ],
+          "f1": [
+            0.9475742305914658,
+            0.9812476045585815
+          ]
+        },
+        "inference_latency": {
+          "batch_size": 1,
+          "repetitions": 30,
+          "median_ms": 31.941914999947585,
+          "p95_ms": 37.826339799948975,
+          "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+          "accelerator_available": [
+            "/physical_device:GPU:0"
+          ]
+        }
+      },
+      "mobilenetv3_small": {
+        "model": "MobileNetV3-Small",
+        "checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+        "checkpoint_bytes": 11083156,
+        "parameters": 1013105,
+        "test_metrics": {
+          "threshold": 0.5,
+          "tn": 1976,
+          "fp": 92,
+          "fn": 79,
+          "tp": 2001,
+          "accuracy": 0.9587753134040502,
+          "precision": 0.9560439560439561,
+          "recall": 0.9620192307692308,
+          "specificity": 0.9555125725338491,
+          "f1": 0.9590222861250899,
+          "auc": 0.9912796644844517,
+          "binary_crossentropy": 0.11819428246716795
+        },
+        "group_bootstrap_95_ci": {
+          "accuracy": [
+            0.9465183400332905,
+            0.9719924199762813
+          ],
+          "recall": [
+            0.9436247164157533,
+            0.9797542229688042
+          ],
+          "f1": [
+            0.9340200397684099,
+            0.9711734844512707
+          ]
+        },
+        "inference_latency": {
+          "batch_size": 1,
+          "repetitions": 30,
+          "median_ms": 161.0335615000622,
+          "p95_ms": 225.9985655999628,
+          "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+          "accelerator_available": [
+            "/physical_device:GPU:0"
+          ]
+        }
+      },
+      "efficientnet_b0": {
+        "model": "EfficientNet-B0",
+        "checkpoint_sha256": "3a4ce3a9066d14213151c4432fc1eda6e4faffa115ff3be9d146c634ce53f027",
+        "checkpoint_bytes": 43494673,
+        "parameters": 4213668,
+        "test_metrics": {
+          "threshold": 0.5,
+          "tn": 1989,
+          "fp": 79,
+          "fn": 90,
+          "tp": 1990,
+          "accuracy": 0.9592574734811957,
+          "precision": 0.9618173030449493,
+          "recall": 0.9567307692307693,
+          "specificity": 0.9617988394584139,
+          "f1": 0.9592672933236924,
+          "auc": 0.9907024159351286,
+          "binary_crossentropy": 0.12085137513536959
+        },
+        "group_bootstrap_95_ci": {
+          "accuracy": [
+            0.9475303203499954,
+            0.9735451921815558
+          ],
+          "recall": [
+            0.9347366724627847,
+            0.9772036417384188
+          ],
+          "f1": [
+            0.9395080145080146,
+            0.9697987886301916
+          ]
+        },
+        "inference_latency": {
+          "batch_size": 1,
+          "repetitions": 30,
+          "median_ms": 296.99229700003116,
+          "p95_ms": 396.9586915499576,
+          "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+          "accelerator_available": [
+            "/physical_device:GPU:0"
+          ]
+        }
+      }
+    }
+  },
+  "export": {
+    "model": "mobilenetv3_small",
+    "checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+    "validation_parity_samples": 64,
+    "input_shape": [
+      1,
+      128,
+      128,
+      3
+    ],
+    "input_range": [
+      0,
+      1
+    ],
+    "threshold": 0.5,
+    "formats": {
+      "tflite": {
+        "status": "verified",
+        "file": "malaria_mobile.tflite",
+        "bytes": 4060180,
+        "sha256": "9ea0532a90f888e744dd5f04d7c83ea541a3aff45e23de10020cd22399bf84ba",
+        "max_probability_error": 5.185604095458984e-06,
+        "max_feature_error": 0.000499725341796875,
+        "classification_agreement": 1.0,
+        "median_runtime_ms": 1.2257630000931385,
+        "input_name": "serving_default_normalized_rgb:0",
+        "outputs": [
+          {
+            "name": "StatefulPartitionedCall_1:1",
+            "shape": [
+              1,
+              4,
+              4,
+              576
+            ]
+          },
+          {
+            "name": "StatefulPartitionedCall_1:0",
+            "shape": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "onnx": {
+        "status": "verified",
+        "file": "malaria_mobile.onnx",
+        "bytes": 4074879,
+        "sha256": "b7e0521e9239d4f780c9a8c7ccf34a0b54ba24f172db035f96ed9b66b0a4adb1",
+        "max_probability_error": 3.4868717193603516e-06,
+        "max_feature_error": 0.00028228759765625,
+        "classification_agreement": 1.0,
+        "median_runtime_ms": 1.8416719999549969,
+        "input_name": "normalized_rgb",
+        "outputs": [
+          {
+            "name": "Identity:0",
+            "shape": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Identity_1:0",
+            "shape": [
+              1,
+              4,
+              4,
+              576
+            ]
+          }
+        ]
+      }
+    },
+    "recommended_format": "onnx",
+    "gradcam_head_sha256": "4bfea7e8846150a3fda2070b41310587cbc81e807cb83f91984ccfd23c009bdb"
+  },
+  "robustness": {
+    "test_images": 4148,
+    "synthetic_variants": {
+      "clean": {
+        "threshold": 0.5,
+        "tn": 1976,
+        "fp": 92,
+        "fn": 79,
+        "tp": 2001,
+        "accuracy": 0.9587753134040502,
+        "precision": 0.9560439560439561,
+        "recall": 0.9620192307692308,
+        "specificity": 0.9555125725338491,
+        "f1": 0.9590222861250899,
+        "auc": 0.9912796644844518,
+        "binary_crossentropy": 0.11819433685308728
+      },
+      "blur_sigma_1_2": {
+        "threshold": 0.5,
+        "tn": 1994,
+        "fp": 74,
+        "fn": 108,
+        "tp": 1972,
+        "accuracy": 0.9561234329797492,
+        "precision": 0.9638318670576735,
+        "recall": 0.948076923076923,
+        "specificity": 0.9642166344294004,
+        "f1": 0.9558894813378574,
+        "auc": 0.9918297128403512,
+        "binary_crossentropy": 0.11821343323009936
+      },
+      "darker_0_65": {
+        "threshold": 0.5,
+        "tn": 1996,
+        "fp": 72,
+        "fn": 94,
+        "tp": 1986,
+        "accuracy": 0.9599807135969142,
+        "precision": 0.9650145772594753,
+        "recall": 0.9548076923076924,
+        "specificity": 0.965183752417795,
+        "f1": 0.9598840019333011,
+        "auc": 0.9902286211129296,
+        "binary_crossentropy": 0.12028695124926515
+      },
+      "brighter_1_35": {
+        "threshold": 0.5,
+        "tn": 1934,
+        "fp": 134,
+        "fn": 66,
+        "tp": 2014,
+        "accuracy": 0.9517839922854388,
+        "precision": 0.9376163873370578,
+        "recall": 0.9682692307692308,
+        "specificity": 0.9352030947775629,
+        "f1": 0.9526963103122044,
+        "auc": 0.9904744690150276,
+        "binary_crossentropy": 0.13735139147803835
+      },
+      "gaussian_noise_0_10": {
+        "threshold": 0.5,
+        "tn": 1920,
+        "fp": 148,
+        "fn": 777,
+        "tp": 1303,
+        "accuracy": 0.7770009643201543,
+        "precision": 0.8980013783597519,
+        "recall": 0.6264423076923077,
+        "specificity": 0.9284332688588007,
+        "f1": 0.7380345511186632,
+        "auc": 0.8528412578113376,
+        "binary_crossentropy": 0.5901079418138233
+      },
+      "autoencoder_denoised": {
+        "threshold": 0.5,
+        "tn": 1999,
+        "fp": 69,
+        "fn": 322,
+        "tp": 1758,
+        "accuracy": 0.9057377049180327,
+        "precision": 0.9622331691297209,
+        "recall": 0.8451923076923077,
+        "specificity": 0.9666344294003868,
+        "f1": 0.8999232147427694,
+        "auc": 0.9680918483112633,
+        "binary_crossentropy": 0.24830526004694178
+      }
+    },
+    "note": "Fixed synthetic stress levels; no tuning. Not evidence of robustness to real-world clinical degradation."
+  },
+  "dataset": {
+    "unique_images": 27558,
+    "original_counts": {
+      "Parasitized": 13779,
+      "Uninfected": 13779
+    },
+    "splits": {
+      "train": {
+        "images": 19255,
+        "fraction": 0.6987081791131432,
+        "groups": 140,
+        "mapped_patient_ids": 141,
+        "class_counts": {
+          "Uninfected": 9656,
+          "Parasitized": 9599
+        }
+      },
+      "validation": {
+        "images": 4155,
+        "fraction": 0.15077291530590028,
+        "groups": 30,
+        "mapped_patient_ids": 30,
+        "class_counts": {
+          "Uninfected": 2055,
+          "Parasitized": 2100
+        }
+      },
+      "test": {
+        "images": 4148,
+        "fraction": 0.15051890558095654,
+        "groups": 30,
+        "mapped_patient_ids": 30,
+        "class_counts": {
+          "Uninfected": 2068,
+          "Parasitized": 2080
+        }
+      }
+    },
+    "image_size": 128,
+    "leakage_checks": "passed"
+  },
+  "phase4": {
+    "phase": 4,
+    "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+    "mobile_checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+    "train_images": 19255,
+    "validation_images": 4155,
+    "test_images_reserved": 4148,
+    "test_evaluated": false,
+    "seed": 42,
+    "validation_noise_seed": 142,
+    "synthetic_noise": "clipped Gaussian",
+    "tensorflow_version": "2.22.0",
+    "opencv_version": "4.14.0",
+    "autoencoder": {
+      "epochs_requested": 6,
+      "epochs_completed": 6,
+      "best_epoch": 5,
+      "best_validation_mse": 0.0008499092073179781,
+      "batch_size": 32,
+      "noise_std": 0.1,
+      "training_seconds": 417.1761577509999,
+      "parameters": 37891,
+      "input_shape": [
+        128,
+        128,
+        3
+      ],
+      "latent_shape": [
+        16,
+        16,
+        32
+      ],
+      "latent_elements": 8192,
+      "input_elements": 49152,
+      "element_count_ratio": 6.0,
+      "checkpoint_bytes": 516015,
+      "checkpoint_sha256": "cf1d76d4093bbc2c9dc02fc5034f7972c0d352053bec12ac5678b4b240f673f4"
+    },
+    "validation": {
+      "validation_images": 4155,
+      "classification": {
+        "clean": {
+          "threshold": 0.5,
+          "tn": 1983,
+          "fp": 72,
+          "fn": 104,
+          "tp": 1996,
+          "accuracy": 0.9576413959085439,
+          "precision": 0.965183752417795,
+          "recall": 0.9504761904761905,
+          "specificity": 0.964963503649635,
+          "f1": 0.9577735124760077,
+          "auc": 0.9919276833534241
+        },
+        "segmented": {
+          "threshold": 0.5,
+          "tn": 1983,
+          "fp": 72,
+          "fn": 106,
+          "tp": 1994,
+          "accuracy": 0.9571600481347774,
+          "precision": 0.9651500484027106,
+          "recall": 0.9495238095238095,
+          "specificity": 0.964963503649635,
+          "f1": 0.957273163706193,
+          "auc": 0.9919169545173645
+        },
+        "noisy": {
+          "threshold": 0.5,
+          "tn": 1905,
+          "fp": 150,
+          "fn": 485,
+          "tp": 1615,
+          "accuracy": 0.8471720818291215,
+          "precision": 0.9150141643059491,
+          "recall": 0.7690476190476191,
+          "specificity": 0.927007299270073,
+          "f1": 0.8357050452781372,
+          "auc": 0.9262492060661316
+        },
+        "reconstructed": {
+          "threshold": 0.5,
+          "tn": 1994,
+          "fp": 61,
+          "fn": 204,
+          "tp": 1896,
+          "accuracy": 0.9362214199759326,
+          "precision": 0.968829841594277,
+          "recall": 0.9028571428571428,
+          "specificity": 0.970316301703163,
+          "f1": 0.9346807986196697,
+          "auc": 0.9815053343772888
+        }
+      },
+      "reconstruction": {
+        "noisy": {
+          "mse": 0.008151076126408849,
+          "mae": 0.06554169520179862,
+          "psnr_db": 20.894376058842443,
+          "ssim": 0.21324039675053277,
+          "foreground_mse": 0.009830527435880813
+        },
+        "reconstructed": {
+          "mse": 0.0008499092415561306,
+          "mae": 0.013828133093137136,
+          "psnr_db": 30.801665044203848,
+          "ssim": 0.9437529774779447,
+          "foreground_mse": 0.0012854449762082717
+        }
+      },
+      "segmentation": {
+        "method": "max-channel threshold, closing, largest contour, filled mask",
+        "expert_masks_available": false,
+        "mean_mask_coverage": 0.6519817549685996,
+        "median_mask_coverage": 0.66864013671875,
+        "fallback_count": 0
+      },
+      "clean_confusion_matches_phase3": true
+    },
+    "training_example_paths": [
+      "cell_images/Uninfected/C136P97ThinF_IMG_20151005_142437_cell_35.png",
+      "cell_images/Parasitized/C107P68ThinF_IMG_20150924_222233_cell_155.png"
+    ]
+  },
+  "samples": [
+    {
+      "id": "demo_uninfected",
+      "selection": "curated correct example",
+      "true_label": 0,
+      "predicted_label": 0,
+      "probability_parasitized": 0.0009476284612901509,
+      "original_image": "assets/samples/demo_uninfected.png",
+      "gradcam_image": "assets/samples/demo_uninfected_gradcam.png",
+      "nonzero_heatmap": true
+    },
+    {
+      "id": "demo_parasitized",
+      "selection": "curated correct example",
+      "true_label": 1,
+      "predicted_label": 1,
+      "probability_parasitized": 0.9999886751174927,
+      "original_image": "assets/samples/demo_parasitized.png",
+      "gradcam_image": "assets/samples/demo_parasitized_gradcam.png",
+      "nonzero_heatmap": true
+    },
+    {
+      "id": "false_positive",
+      "selection": "first misclassified test cell of this error type",
+      "true_label": 0,
+      "predicted_label": 1,
+      "probability_parasitized": 0.7397946119308472,
+      "original_image": "assets/samples/false_positive.png",
+      "gradcam_image": "assets/samples/false_positive_gradcam.png",
+      "nonzero_heatmap": true
+    },
+    {
+      "id": "false_negative",
+      "selection": "first misclassified test cell of this error type",
+      "true_label": 1,
+      "predicted_label": 0,
+      "probability_parasitized": 0.2815088927745819,
+      "original_image": "assets/samples/false_negative.png",
+      "gradcam_image": "assets/samples/false_negative_gradcam.png",
+      "nonzero_heatmap": true
+    }
+  ],
+  "training": {
+    "basic_cnn": {
+      "validation_threshold_metrics": {
+        "threshold": 0.5,
+        "tn": 1995,
+        "fp": 60,
+        "fn": 136,
+        "tp": 1964,
+        "accuracy": 0.9528279181708784,
+        "precision": 0.9703557312252964,
+        "recall": 0.9352380952380952,
+        "specificity": 0.9708029197080292,
+        "f1": 0.9524733268671193
+      }
+    },
+    "mobilenetv3_small": {
+      "validation_threshold_metrics": {
+        "threshold": 0.5,
+        "tn": 1983,
+        "fp": 72,
+        "fn": 104,
+        "tp": 1996,
+        "accuracy": 0.9576413959085439,
+        "precision": 0.965183752417795,
+        "recall": 0.9504761904761905,
+        "specificity": 0.964963503649635,
+        "f1": 0.9577735124760077
+      }
+    },
+    "efficientnet_b0": {
+      "validation_threshold_metrics": {
+        "threshold": 0.5,
+        "tn": 1981,
+        "fp": 74,
+        "fn": 121,
+        "tp": 1979,
+        "accuracy": 0.9530685920577617,
+        "precision": 0.9639551875304433,
+        "recall": 0.9423809523809524,
+        "specificity": 0.9639902676399027,
+        "f1": 0.953045990849988
+      }
+    }
+  }
+}

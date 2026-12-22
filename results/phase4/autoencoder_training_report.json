@@ -1,0 +1,25 @@
+{
+  "epochs_requested": 6,
+  "epochs_completed": 6,
+  "best_epoch": 5,
+  "best_validation_mse": 0.0008499092073179781,
+  "batch_size": 32,
+  "noise_std": 0.1,
+  "training_seconds": 417.1761577509999,
+  "parameters": 37891,
+  "input_shape": [
+    128,
+    128,
+    3
+  ],
+  "latent_shape": [
+    16,
+    16,
+    32
+  ],
+  "latent_elements": 8192,
+  "input_elements": 49152,
+  "element_count_ratio": 6.0,
+  "checkpoint_bytes": 516015,
+  "checkpoint_sha256": "cf1d76d4093bbc2c9dc02fc5034f7972c0d352053bec12ac5678b4b240f673f4"
+}

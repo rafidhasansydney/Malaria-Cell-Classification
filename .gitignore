@@ -1,0 +1,54 @@
+# Local proposal archives and temporary Office locks
+.local-archive/
+~$*
+/proposal_malaria/
+# Original course proposal contains student IDs and stays local.
+
+# Python, Jupyter, virtual environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Datasets and generated training checkpoints
+/data/raw/
+/data/processed/
+/datasets/
+/malaria_phase*_results*.zip
+/malaria_sparse_*results*.zip
+/malaria_sparse_training_partial*.zip
+**/checkpoints/
+**/runs/
+**/artifacts/
+*.keras
+*.h5
+*.hdf5
+*.tflite
+*.onnx
+# One intentionally versioned inference-only export used by the web showcase.
+!/web/assets/model/malaria_mobile.onnx
+*.ckpt
+*.ckpt.*
+
+# JavaScript and deployment
+node_modules/
+.next/
+dist/
+build/
+.vercel/
+
+# Credentials and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+Thumbs.db
+.DS_Store
+
+/malaria_attention_results*.zip
+/malaria_attention_training_partial*.zip

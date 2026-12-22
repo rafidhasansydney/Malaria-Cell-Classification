@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "140b4a592b273d8b279c568c9b371dcfea1b3614e8e55f22d316f1cb6b245150",
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "checkpoint_sha256": "6f3e260f696bdff027f35db59bba568bb8251391881f8c51150efae4833d2f6a",
+  "crc_passed": true,
+  "validation_rows_matched": 4155,
+  "confusion_metrics_recomputed": true,
+  "reconstruction_and_sparsity_means_recomputed": true,
+  "exact_empirical_roc_auc": {
+    "clean": 0.9922564013439925,
+    "noisy": 0.9263003128258602,
+    "ordinary_denoised": 0.9817515930946588,
+    "sparse_denoised": 0.9834195342370523
+  },
+  "note": "Local verification of archived results and hashes, not a fresh TensorFlow inference run."
+}

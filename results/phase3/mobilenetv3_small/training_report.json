@@ -1,0 +1,95 @@
+{
+  "model": "MobileNetV3-Small",
+  "model_key": "mobilenetv3_small",
+  "pretrained_weights": "ImageNet",
+  "backbone_layer": "MobileNetV3Small",
+  "gradcam_layer": "gradcam_features",
+  "seed": 42,
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "train_images": 19255,
+  "validation_images": 4155,
+  "test_images_reserved": 4148,
+  "test_evaluated": false,
+  "image_size": 128,
+  "input_range": [
+    0,
+    1
+  ],
+  "label_mapping": {
+    "Uninfected": 0,
+    "Parasitized": 1
+  },
+  "batch_size": 32,
+  "optimizer": "Adam",
+  "loss": "BinaryCrossentropy",
+  "head_epochs_requested": 4,
+  "finetune_epochs_requested": 8,
+  "head_learning_rate": 0.001,
+  "finetune_learning_rate": 0.0001,
+  "head": {
+    "epochs_completed": 4,
+    "best_epoch": 3,
+    "best_val_loss": 0.16208870708942413,
+    "best_val_accuracy": 0.9381468296051025,
+    "trainable_parameters": 73985,
+    "training_seconds": 174.87648383600003
+  },
+  "finetune": {
+    "epochs_completed": 8,
+    "best_epoch": 7,
+    "best_val_loss": 0.11185101419687271,
+    "best_val_accuracy": 0.9576414227485657,
+    "trainable_parameters": 802985,
+    "training_seconds": 432.5457479989999,
+    "total_backbone_layers": 157,
+    "trainable_weighted_layers": [
+      "expanded_conv_8_expand",
+      "expanded_conv_8_depthwise",
+      "expanded_conv_8_squeeze_excite_conv",
+      "expanded_conv_8_squeeze_excite_conv_1",
+      "expanded_conv_8_project",
+      "expanded_conv_9_expand",
+      "expanded_conv_9_depthwise",
+      "expanded_conv_9_squeeze_excite_conv",
+      "expanded_conv_9_squeeze_excite_conv_1",
+      "expanded_conv_9_project",
+      "expanded_conv_10_expand",
+      "expanded_conv_10_depthwise",
+      "expanded_conv_10_squeeze_excite_conv",
+      "expanded_conv_10_squeeze_excite_conv_1",
+      "expanded_conv_10_project",
+      "conv_1"
+    ],
+    "unfreeze_fraction": 0.3,
+    "batch_normalization_frozen": true
+  },
+  "selected_stage": "finetune",
+  "selection_metric": "minimum validation loss across both stages",
+  "parameters": 1013105,
+  "training_seconds": 607.4222318349999,
+  "tensorflow_version": "2.22.0",
+  "gpu_devices": [
+    "/physical_device:GPU:0"
+  ],
+  "validation_keras_metrics": {
+    "accuracy": 0.9576414227485657,
+    "auc": 0.9919276833534241,
+    "loss": 0.11185101419687271,
+    "precision": 0.9651837348937988,
+    "recall": 0.9504761695861816
+  },
+  "validation_threshold_metrics": {
+    "threshold": 0.5,
+    "tn": 1983,
+    "fp": 72,
+    "fn": 104,
+    "tp": 1996,
+    "accuracy": 0.9576413959085439,
+    "precision": 0.965183752417795,
+    "recall": 0.9504761904761905,
+    "specificity": 0.964963503649635,
+    "f1": 0.9577735124760077
+  },
+  "checkpoint_bytes": 11083156,
+  "checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921"
+}

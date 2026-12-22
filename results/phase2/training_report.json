@@ -1,0 +1,50 @@
+{
+  "model": "Basic CNN (trained from scratch)",
+  "seed": 42,
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "train_images": 19255,
+  "validation_images": 4155,
+  "test_images_reserved": 4148,
+  "test_evaluated": false,
+  "image_size": 128,
+  "label_mapping": {
+    "Uninfected": 0,
+    "Parasitized": 1
+  },
+  "optimizer": "Adam",
+  "loss": "BinaryCrossentropy",
+  "batch_size": 32,
+  "epochs_requested": 25,
+  "epochs_completed": 25,
+  "best_epoch": 24,
+  "selection_metric": "validation loss",
+  "initial_learning_rate": 0.001,
+  "lr_schedule": "adaptive",
+  "parameters": 444257,
+  "training_seconds": 1840.1641339430003,
+  "tensorflow_version": "2.22.0",
+  "gpu_devices": [
+    "/physical_device:GPU:0"
+  ],
+  "validation_keras_metrics": {
+    "accuracy": 0.9528279304504395,
+    "auc": 0.9880291223526001,
+    "loss": 0.1328616440296173,
+    "precision": 0.970355749130249,
+    "recall": 0.9352381229400635
+  },
+  "validation_threshold_metrics": {
+    "threshold": 0.5,
+    "tn": 1995,
+    "fp": 60,
+    "fn": 136,
+    "tp": 1964,
+    "accuracy": 0.9528279181708784,
+    "precision": 0.9703557312252964,
+    "recall": 0.9352380952380952,
+    "specificity": 0.9708029197080292,
+    "f1": 0.9524733268671193
+  },
+  "checkpoint_bytes": 5454276,
+  "checkpoint_sha256": "82db61847e61afaa4bb3b401b591b4de532070d8efc870f2f7b7f0661f441988"
+}

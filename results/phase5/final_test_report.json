@@ -1,0 +1,147 @@
+{
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "test_images": 4148,
+  "test_groups": 30,
+  "test_evaluated": true,
+  "threshold": 0.5,
+  "deployment_candidate_locked_on_validation": "mobilenetv3_small",
+  "validation_selection_reason": "Highest validation accuracy and recall among three trained models; clean input chosen in Phase 4",
+  "test_metrics_not_used_for_model_selection": true,
+  "reported_paper_accuracy": 0.89,
+  "paper_comparison_scope": "Published result, not a reproduced baseline. Paper methods specify 15% test while Table 4 reports support 2756; exact comparison split is not identical/available.",
+  "tensorflow_version": "2.22.0",
+  "models": {
+    "basic_cnn": {
+      "model": "Basic CNN",
+      "checkpoint_sha256": "82db61847e61afaa4bb3b401b591b4de532070d8efc870f2f7b7f0661f441988",
+      "checkpoint_bytes": 5454276,
+      "parameters": 444257,
+      "test_metrics": {
+        "threshold": 0.5,
+        "tn": 2017,
+        "fp": 51,
+        "fn": 64,
+        "tp": 2016,
+        "accuracy": 0.9722757955641272,
+        "precision": 0.9753265602322206,
+        "recall": 0.9692307692307692,
+        "specificity": 0.9753384912959381,
+        "f1": 0.9722691102001447,
+        "auc": 0.9945674006844221,
+        "binary_crossentropy": 0.08431177539108757
+      },
+      "group_bootstrap_95_ci": {
+        "accuracy": [
+          0.9647429434161536,
+          0.979452992947485
+        ],
+        "recall": [
+          0.951128157314799,
+          0.981504924328697
+        ],
+        "f1": [
+          0.9475742305914658,
+          0.9812476045585815
+        ]
+      },
+      "inference_latency": {
+        "batch_size": 1,
+        "repetitions": 30,
+        "median_ms": 31.941914999947585,
+        "p95_ms": 37.826339799948975,
+        "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+        "accelerator_available": [
+          "/physical_device:GPU:0"
+        ]
+      }
+    },
+    "mobilenetv3_small": {
+      "model": "MobileNetV3-Small",
+      "checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+      "checkpoint_bytes": 11083156,
+      "parameters": 1013105,
+      "test_metrics": {
+        "threshold": 0.5,
+        "tn": 1976,
+        "fp": 92,
+        "fn": 79,
+        "tp": 2001,
+        "accuracy": 0.9587753134040502,
+        "precision": 0.9560439560439561,
+        "recall": 0.9620192307692308,
+        "specificity": 0.9555125725338491,
+        "f1": 0.9590222861250899,
+        "auc": 0.9912796644844517,
+        "binary_crossentropy": 0.11819428246716795
+      },
+      "group_bootstrap_95_ci": {
+        "accuracy": [
+          0.9465183400332905,
+          0.9719924199762813
+        ],
+        "recall": [
+          0.9436247164157533,
+          0.9797542229688042
+        ],
+        "f1": [
+          0.9340200397684099,
+          0.9711734844512707
+        ]
+      },
+      "inference_latency": {
+        "batch_size": 1,
+        "repetitions": 30,
+        "median_ms": 161.0335615000622,
+        "p95_ms": 225.9985655999628,
+        "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+        "accelerator_available": [
+          "/physical_device:GPU:0"
+        ]
+      }
+    },
+    "efficientnet_b0": {
+      "model": "EfficientNet-B0",
+      "checkpoint_sha256": "3a4ce3a9066d14213151c4432fc1eda6e4faffa115ff3be9d146c634ce53f027",
+      "checkpoint_bytes": 43494673,
+      "parameters": 4213668,
+      "test_metrics": {
+        "threshold": 0.5,
+        "tn": 1989,
+        "fp": 79,
+        "fn": 90,
+        "tp": 1990,
+        "accuracy": 0.9592574734811957,
+        "precision": 0.9618173030449493,
+        "recall": 0.9567307692307693,
+        "specificity": 0.9617988394584139,
+        "f1": 0.9592672933236924,
+        "auc": 0.9907024159351286,
+        "binary_crossentropy": 0.12085137513536959
+      },
+      "group_bootstrap_95_ci": {
+        "accuracy": [
+          0.9475303203499954,
+          0.9735451921815558
+        ],
+        "recall": [
+          0.9347366724627847,
+          0.9772036417384188
+        ],
+        "f1": [
+          0.9395080145080146,
+          0.9697987886301916
+        ]
+      },
+      "inference_latency": {
+        "batch_size": 1,
+        "repetitions": 30,
+        "median_ms": 296.99229700003116,
+        "p95_ms": 396.9586915499576,
+        "timing_scope": "Keras eager inference, preprocessed tensor; includes synchronization",
+        "accelerator_available": [
+          "/physical_device:GPU:0"
+        ]
+      }
+    }
+  }
+}

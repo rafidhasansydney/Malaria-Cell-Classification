@@ -1,0 +1,144 @@
+{
+  "experiment": "supplement_a_sparse_denoising",
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "train_images": 19255,
+  "validation_images": 4155,
+  "test_evaluated_in_this_experiment": false,
+  "prior_phase5_test_already_evaluated": true,
+  "frozen_checkpoint_sha256": {
+    "mobilenetv3_small": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+    "autoencoder": "cf1d76d4093bbc2c9dc02fc5034f7972c0d352053bec12ac5678b4b240f673f4"
+  },
+  "training": {
+    "epochs_requested": 6,
+    "epochs_completed": 6,
+    "best_epoch": 6,
+    "selection_metric": "val_reconstruction_mse",
+    "best_validation_mse": 0.0006697418866679072,
+    "training_seconds": 410.072140979,
+    "batch_size": 32,
+    "noise_std": 0.1,
+    "seed": 42,
+    "sparsity_weight": 0.002,
+    "parameters": 37891,
+    "input_shape": [
+      128,
+      128,
+      3
+    ],
+    "latent_shape": [
+      16,
+      16,
+      32
+    ],
+    "input_elements": 49152,
+    "latent_elements": 8192,
+    "element_count_ratio": 6.0,
+    "checkpoint_sha256": "6f3e260f696bdff027f35db59bba568bb8251391881f8c51150efae4833d2f6a",
+    "checkpoint_bytes": 518569,
+    "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+    "tensorflow_version": "2.22.0",
+    "test_evaluated": false
+  },
+  "synthetic_noise_std": 0.1,
+  "validation_noise_seed": 142,
+  "near_zero_threshold": 0.001,
+  "classification": {
+    "clean": {
+      "threshold": 0.5,
+      "tn": 1983,
+      "fp": 72,
+      "fn": 104,
+      "tp": 1996,
+      "accuracy": 0.9576413959085439,
+      "precision": 0.965183752417795,
+      "recall": 0.9504761904761905,
+      "specificity": 0.964963503649635,
+      "f1": 0.9577735124760077,
+      "auc": 0.9919276833534241
+    },
+    "noisy": {
+      "threshold": 0.5,
+      "tn": 1905,
+      "fp": 150,
+      "fn": 485,
+      "tp": 1615,
+      "accuracy": 0.8471720818291215,
+      "precision": 0.9150141643059491,
+      "recall": 0.7690476190476191,
+      "specificity": 0.927007299270073,
+      "f1": 0.8357050452781372,
+      "auc": 0.9262492060661316
+    },
+    "ordinary_denoised": {
+      "threshold": 0.5,
+      "tn": 1994,
+      "fp": 61,
+      "fn": 204,
+      "tp": 1896,
+      "accuracy": 0.9362214199759326,
+      "precision": 0.968829841594277,
+      "recall": 0.9028571428571428,
+      "specificity": 0.970316301703163,
+      "f1": 0.9346807986196697,
+      "auc": 0.9815054535865784
+    },
+    "sparse_denoised": {
+      "threshold": 0.5,
+      "tn": 1983,
+      "fp": 72,
+      "fn": 189,
+      "tp": 1911,
+      "accuracy": 0.9371841155234657,
+      "precision": 0.9636913767019667,
+      "recall": 0.91,
+      "specificity": 0.964963503649635,
+      "f1": 0.9360764144011756,
+      "auc": 0.983316957950592
+    }
+  },
+  "reconstruction": {
+    "noisy": {
+      "mse": 0.008151076126408849,
+      "mae": 0.06554169520179862,
+      "psnr_db": 20.894376058842443,
+      "ssim": 0.21324039675053277,
+      "foreground_mse": 0.009830527435880813
+    },
+    "ordinary_denoised": {
+      "mse": 0.0008499091409990692,
+      "mae": 0.013828131055434725,
+      "psnr_db": 30.801665549616807,
+      "ssim": 0.94375297621556,
+      "foreground_mse": 0.001285444826579683
+    },
+    "sparse_denoised": {
+      "mse": 0.0006697418606600799,
+      "mae": 0.01339346230025577,
+      "psnr_db": 31.95938767434314,
+      "ssim": 0.957823717407658,
+      "foreground_mse": 0.0010092307541366876
+    }
+  },
+  "latent_sparsity": {
+    "ordinary": {
+      "mean_absolute_activation": 1.2647206267581808,
+      "exact_zero_fraction": 0.08930758075737064,
+      "near_zero_fraction": 0.08948561832506016
+    },
+    "sparse": {
+      "mean_absolute_activation": 0.048283960875101326,
+      "exact_zero_fraction": 0.636531458004287,
+      "near_zero_fraction": 0.6426072397243532
+    }
+  },
+  "example_paths": {
+    "1": "cell_images/Parasitized/C102P63ThinF_IMG_20150918_161508_cell_190.png",
+    "0": "cell_images/Uninfected/C102P63ThinF_IMG_20150918_161508_cell_101.png"
+  },
+  "limitations": [
+    "Ordinary checkpoint reused from Phase 4, not retrained in this runtime.",
+    "Validation outcomes are exploratory; no new independent test is claimed.",
+    "Synthetic Gaussian noise and heuristic foreground masks are not clinical evidence."
+  ]
+}

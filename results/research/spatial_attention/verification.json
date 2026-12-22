@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "bfff18e038c8b40b6fd042f296b0cf4c3ce5013249f94991a40f8272b59f836a",
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "crc_passed": true,
+  "validation_rows_matched": 4155,
+  "checkpoint_hashes_verified": {
+    "control": "8a4e01a57efe7b6832b93201e6bb2777bd77677ea5d4c7884bb153618db4bcce",
+    "attention": "6f7c4dd16fa2984bdafb9c04d260465bb07a5ef686e00a01495313777174127b"
+  },
+  "confusion_metrics_and_bce_recomputed": true,
+  "history_best_epochs_verified": true,
+  "exact_empirical_roc_auc": {
+    "original": 0.9922564013439925,
+    "control": 0.9922852508399953,
+    "attention": 0.9922546634225466
+  },
+  "note": "Local verification of archived predictions and model hashes, not fresh TensorFlow inference."
+}

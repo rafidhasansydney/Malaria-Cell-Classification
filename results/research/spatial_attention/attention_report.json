@@ -1,0 +1,121 @@
+{
+  "experiment": "supplement_b_spatial_attention",
+  "training": {
+    "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+    "original_checkpoint_sha256": "a243e18b07e4506563c41566b4ea687485838ff0be5950502ae42fe621668921",
+    "train_images": 19255,
+    "validation_images": 4155,
+    "test_evaluated": false,
+    "prior_phase5_test_already_evaluated": true,
+    "feature_shape": [
+      4,
+      4,
+      576
+    ],
+    "feature_extraction_seconds": 153.38532862399995,
+    "original_total_parameters": 1013105,
+    "head_epochs_requested": 5,
+    "batch_size": 128,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "tensorflow_version": "2.22.0",
+    "heads": {
+      "control": {
+        "epochs_completed": 3,
+        "best_epoch": 1,
+        "best_val_loss": 0.11360406130552292,
+        "initial_max_probability_error": 1.1920928955078125e-07,
+        "training_seconds": 9.799879733000012,
+        "head_parameters": 73985,
+        "checkpoint_sha256": "8a4e01a57efe7b6832b93201e6bb2777bd77677ea5d4c7884bb153618db4bcce",
+        "checkpoint_bytes": 918709
+      },
+      "attention": {
+        "epochs_completed": 3,
+        "best_epoch": 1,
+        "best_val_loss": 0.11384075880050659,
+        "initial_max_probability_error": 1.1920928955078125e-07,
+        "training_seconds": 11.933748466999987,
+        "head_parameters": 74004,
+        "checkpoint_sha256": "6f7c4dd16fa2984bdafb9c04d260465bb07a5ef686e00a01495313777174127b",
+        "checkpoint_bytes": 932427
+      }
+    }
+  },
+  "manifest_sha256": "47878504bfbe3135b57c519350febe10f1c97b5b0266757dec51ca3a54758fc1",
+  "validation_images": 4155,
+  "classification": {
+    "original": {
+      "threshold": 0.5,
+      "tn": 1983,
+      "fp": 72,
+      "fn": 104,
+      "tp": 1996,
+      "accuracy": 0.9576413959085439,
+      "precision": 0.965183752417795,
+      "recall": 0.9504761904761905,
+      "specificity": 0.964963503649635,
+      "f1": 0.9577735124760077,
+      "auc": 0.9919276833534241,
+      "binary_crossentropy": 0.11185098752691654
+    },
+    "control": {
+      "threshold": 0.5,
+      "tn": 1994,
+      "fp": 61,
+      "fn": 120,
+      "tp": 1980,
+      "accuracy": 0.9564380264741276,
+      "precision": 0.9701126898579128,
+      "recall": 0.9428571428571428,
+      "specificity": 0.970316301703163,
+      "f1": 0.9562907510263221,
+      "auc": 0.9916065335273743,
+      "binary_crossentropy": 0.11360411315609877
+    },
+    "attention": {
+      "threshold": 0.5,
+      "tn": 1993,
+      "fp": 62,
+      "fn": 119,
+      "tp": 1981,
+      "accuracy": 0.9564380264741276,
+      "precision": 0.969652471855115,
+      "recall": 0.9433333333333334,
+      "specificity": 0.9698296836982968,
+      "f1": 0.9563118513154719,
+      "auc": 0.9915788769721985,
+      "binary_crossentropy": 0.11384065282160948
+    }
+  },
+  "examples": {
+    "0": {
+      "path": "cell_images/Uninfected/C102P63ThinF_IMG_20150918_161508_cell_101.png",
+      "probabilities": {
+        "original": 0.00036808065488003194,
+        "control": 0.00023370760027319193,
+        "attention": 0.0001656750391703099
+      },
+      "gate_min": 1.0113784074783325,
+      "gate_max": 1.0706359148025513
+    },
+    "1": {
+      "path": "cell_images/Parasitized/C102P63ThinF_IMG_20150918_161508_cell_190.png",
+      "probabilities": {
+        "original": 0.9630610942840576,
+        "control": 0.9567785859107971,
+        "attention": 0.9568789005279541
+      },
+      "gate_min": 1.0209743976593018,
+      "gate_max": 1.1191487312316895
+    }
+  },
+  "test_evaluated_in_this_experiment": false,
+  "prior_phase5_test_already_evaluated": true,
+  "limitations": [
+    "Both heads reuse a malaria-trained frozen backbone with native SE attention; only added spatial gating is ablated.",
+    "Cached clean features omit fresh augmentation; prior backbone training used augmentation.",
+    "One exploratory validation run; 4x4 maps are coarse and not ground-truth segmentation.",
+    "The website and original locked classifier remain unchanged."
+  ]
+}
