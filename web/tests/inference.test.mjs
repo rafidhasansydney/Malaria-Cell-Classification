@@ -44,3 +44,25 @@ test('research supplements remain separate validation experiments',()=>{
   assert.equal(attention.classification.attention.accuracy,attention.classification.control.accuracy);
   for(const file of ['sparse_reconstruction.png','latent_sparsity.png','spatial_attention.png','paired_validation_effects.png']) assert.ok(readFileSync(new URL('../assets/charts/'+file,import.meta.url)).length>0);
 });
+
+test('main dashboard links to supplemental experiments and paper',()=>{
+    const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+    const js=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+    assert.match(html,/id="research-overview"/);
+    assert.match(html,/Research gap and study design/);
+    assert.match(html,/Malaria_Cell_Classification_Research_Paper\.pdf/);
+    assert.match(js,/Matched control:/);
+});
+
+test('analysis workflow starts without an assumed sample or prediction',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const js=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+  assert.match(html,/id="upload-placeholder"/);
+  assert.match(html,/id="selected-image"[^>]*hidden/);
+  assert.match(html,/id="analyze-button" disabled/);
+  assert.match(html,/id="result-class">No analysis yet/);
+  assert.match(js,/clearResult\(\);setBusy\(false\);/);
+  for (const id of new Set([...js.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]))) {
+    assert.ok(html.includes('id="'+id+'"'), 'missing UI element '+id);
+  }
+});

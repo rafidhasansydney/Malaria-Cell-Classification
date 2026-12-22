@@ -2,6 +2,10 @@
 
 Neural Networks and Deep Learning course project. The aim is to compare a basic CNN with transfer-learning models for binary classification of microscopic red blood cell images. This is an educational research prototype, not a validated medical diagnostic tool.
 
+## Live demo
+
+[MalariaLab research website](https://malaria-cell-classification-ebon.vercel.app/) — Vercel production deployment created. The live classifier is MobileNetV3-Small; additional sparse denoising and attention results are exploratory validation experiments, not new deployed classifiers.
+
 ## Team
 
 - Rafid Hasan Sydney
@@ -31,7 +35,7 @@ MobileNetV3-Small remains the locked deployment candidate, selected before testi
 
 Synthetic noise reduced MobileNet accuracy to 77.70%; autoencoder denoising recovered it to 90.57%, still below clean test accuracy. Grad-CAM examples include correct infected/uninfected predictions and false-positive/false-negative cases. The optional adapted ResNet101 and independent BBBC041 evaluations remain unrun; no exact reproduction or clinical validation is claimed.
 
-See [actual test report](results/phase5/final_test_report.json), [test comparison](results/phase5/test_comparison.csv), [robustness results](results/phase5/robustness_report.json), [export parity report](results/phase5/deployment/export_report.json), [verification](results/phase5/verification.json) and [Phase 5 documentation](documentation/PHASE_5.md). Phase 6 completed locally: MalariaLab is a dark research dashboard with verified browser inference and Grad-CAM, interactive samples, upload, performance, experiment and methodology pages. Live desktop Chrome checks reproduced both curated sample predictions and the recorded false-positive example via upload. The actual public deployment and mobile-device verification remain Phase 7. See [website documentation](documentation/PHASE_6.md).
+See [actual test report](results/phase5/final_test_report.json), [test comparison](results/phase5/test_comparison.csv), [robustness results](results/phase5/robustness_report.json), [export parity report](results/phase5/deployment/export_report.json), [verification](results/phase5/verification.json) and [Phase 5 documentation](documentation/PHASE_5.md). Phase 6 completed locally: MalariaLab is a light, research-focused dashboard with verified browser inference and Grad-CAM, interactive samples, upload, performance, experiment and methodology pages. Live desktop Chrome checks reproduced both curated sample predictions and the recorded false-positive example via upload. The initial public deployment was completed in Phase 7. The redesigned local showcase separates image analysis from research results; both reference predictions, Grad-CAM and mobile navigation were verified locally. The revised production deployment remains to be checked. See [website documentation](documentation/PHASE_6.md).
 
 ## Research paper
 

@@ -5,7 +5,7 @@ const percent=(x,digits=2)=>`${(x*100).toFixed(digits)}%`;
 const scorePercent=x=>x>0.99995&&x<1?'>99.99%':x>0&&x<0.00005?'<0.01%':percent(x);
 const num=x=>x.toLocaleString('en-US');
 const className=label=>label===1?'Parasitized':'Uninfected';
-const pages={analyze:'Cell analysis',experiments:'Experiments',performance:'Performance',methodology:'Methodology'};
+const pages={analyze:'Analyze cell',experiments:'Research experiments',performance:'Performance',methodology:'Methodology'};
 let research,selected=null,objectUrl=null,inputTensor=null,busy=false,selectionVersion=0;
 
 function navigation(page,{updateHash=true}={}) {
@@ -34,12 +34,12 @@ function runtime(state) {
 function setBusy(value) {
   busy=value;$('analyze-button').disabled=value||!inputTensor;
   $('analyze-button').classList.toggle('loading',value);$('analyze-label').textContent=value?'Analyzing…':'Run analysis';
-  $('upload-button').disabled=value;
+  $('upload-button').disabled=value;$('drop-zone').setAttribute('aria-disabled',String(value));
   document.querySelectorAll('.sample-button').forEach(el=>el.disabled=value);
 }
 function clearResult() {
-  $('prediction-box').className='prediction-box neutral';$('result-symbol').textContent='–';$('result-class').textContent='Awaiting analysis';
-  $('result-subtitle').textContent='';$('confidence-value').textContent='—';$('positive-probability').textContent='—';$('negative-probability').textContent='—';$('inference-time').textContent='—';
+  $('prediction-box').className='prediction-box neutral';$('result-symbol').textContent='–';$('result-class').textContent=selected?'Awaiting analysis':'No analysis yet';
+  $('result-subtitle').textContent=selected?'Run analysis to see the prediction.':'Choose an image, then run analysis.';$('confidence-value').textContent='—';$('positive-probability').textContent='—';$('negative-probability').textContent='—';$('inference-time').textContent='—';
   $('score-fill').style.width='0';$('score-progress').removeAttribute('aria-valuenow');
   $('gradcam-canvas').classList.remove('visible');$('cam-placeholder').hidden=false;
   $('truth-info').className='truth-info'; $('truth-info').hidden=!selected?.sample;
@@ -55,13 +55,13 @@ async function loadSelection(src,name,sample=null,newObjectUrl=null) {
   $('selected-caption').textContent=sample?`NIH reference · ${className(sample.true_label)}`:'Uploaded cell image';
   $('file-name').textContent=name;$('file-dimensions').textContent='';
   document.querySelectorAll('.sample-button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.sample===sample?.id)));
-  const img=$('selected-image');img.src=src;
+  const img=$('selected-image');img.hidden=true;$('upload-placeholder').hidden=false;$('selected-caption').hidden=true;$('specimen-info').hidden=true;img.src=src;
   try {
-    await img.decode(); if(version!==selectionVersion)return;
+    await img.decode(); if(version!==selectionVersion)return;img.hidden=false;$('upload-placeholder').hidden=true;$('selected-caption').hidden=false;$('specimen-info').hidden=false;
     $('file-dimensions').textContent=`${img.naturalWidth} × ${img.naturalHeight}`;
     inputTensor=preprocessImage(img);drawTensor($('input-canvas'),inputTensor);
     $('input-canvas').classList.add('visible');$('input-placeholder').hidden=true;
-    message(sample?'':'Ready for analysis.');
+    $('upload-button').textContent='Change image';message('Image ready. Select Run analysis.');
   } catch(error) {
     if(version!==selectionVersion)return;inputTensor=null;
     $('input-canvas').classList.remove('visible');$('input-placeholder').hidden=false;
@@ -122,7 +122,7 @@ function bar(name,value,selected=false){const row=document.createElement('div');
 function fillMetrics(data){
   const mobile=data.test.models.mobilenetv3_small.test_metrics;
   const values=[['◎',percent(mobile.accuracy),'Test accuracy'],['◈',percent(mobile.recall),'Test recall'],['∿',mobile.auc.toFixed(4),'ROC-AUC'],['▣',`${(data.export.formats.onnx.bytes/1e6).toFixed(2)} MB`,'ONNX model size']];
-  for(const id of ['key-metrics','performance-metrics']) $(id).replaceChildren(...values.map(v=>metric(...v)));
+  for(const id of ['performance-metrics']) $(id).replaceChildren(...values.map(v=>metric(...v)));
   $('performance-metrics').style.gridTemplateColumns='repeat(auto-fit,minmax(145px,1fr))';
   for(const [key,m] of Object.entries(data.test.models)) $('dashboard-comparison').append(bar(m.model,m.test_metrics.accuracy,key===data.test.deployment_candidate_locked_on_validation));
   const body=$('performance-table').querySelector('tbody');
@@ -151,6 +151,13 @@ $('chart-dialog').addEventListener('click',e=>{if(e.target===$('chart-dialog'))$
 
 function fillSupplements(data){
   const {sparse,attention,paired}=data.supplements,c=sparse.classification,r=sparse.reconstruction,z=sparse.latent_sparsity;
+  const overview=[
+    ['Sparse denoising', percent(c.sparse_denoised.accuracy), `Validation accuracy from ${percent(c.noisy.accuracy)} under synthetic noise`],
+    ['Dimensionality reduction', `${paired.element_reduction_percent.toFixed(2)}%`, `${num(paired.input_elements)} input to ${num(paired.latent_elements)} latent elements`],
+    ['Spatial attention', percent(attention.classification.attention.accuracy), `Matched control: ${percent(attention.classification.control.accuracy)}; no accuracy gain`],
+    ['Latent sparsity', percent(z.sparse.near_zero_fraction), `Near-zero activations vs ${percent(z.ordinary.near_zero_fraction)} ordinary AE`],
+  ];
+  for(const [name,value,detail] of overview){const item=document.createElement('article'),h=document.createElement('h3'),b=document.createElement('strong'),p=document.createElement('p');h.textContent=name;b.textContent=value;p.textContent=detail;item.append(h,b,p);$('research-overview').append(item);}
   const fields=[
     [percent(c.sparse_denoised.accuracy),'Sparse AE accuracy'],
     [`${r.ordinary_denoised.psnr_db.toFixed(2)} to ${r.sparse_denoised.psnr_db.toFixed(2)} dB`,'PSNR (ordinary to sparse)'],
@@ -186,7 +193,7 @@ function fillMethodology(data){
 function fillSamples(data){
   const sampleIds=['demo_parasitized','demo_uninfected'];
   for(const id of sampleIds){const s=data.samples.find(item=>item.id===id);const b=document.createElement('button');b.className='sample-button';b.dataset.sample=id;b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.src=s.original_image;img.alt='';const name=document.createElement('div');const strong=document.createElement('strong');strong.textContent=s.true_label?'Infected':'Uninfected';name.append(strong);b.append(img,name);b.addEventListener('click',()=>selectSample(s));$('sample-list').append(b);}
-  selectSample(data.samples.find(s=>s.id===sampleIds[0]));
+  clearResult();setBusy(false);
 }
 
 async function start(){
